@@ -1,0 +1,49 @@
+{
+  "users": [
+    {
+      "name": "yassirlamrani",
+      "email": "yassirlamrani@email.com",
+      "password": "lamyae6203",
+      "id": "cAgN8AO62Uk"
+    },
+    {
+      "name": "soufian azouiar",
+      "email": "azouiarsf@gmail.com",
+      "password": "123456",
+      "id": "jl48lpOwSDs"
+    }
+  ],
+  "tasks": [
+    {
+      "title": "test",
+      "description": "helooo ",
+      "status": "done",
+      "priority": "low",
+      "dueDate": "2010-02-10",
+      "userId": "cAgN8AO62Uk",
+      "createdAt": "2026-04-07",
+      "id": "2_2km_YphM8"
+    },
+    {
+      "title": "heloooo zine",
+      "description": "hy ",
+      "status": "done",
+      "priority": "high",
+      "dueDate": "2026-04-01",
+      "userId": "cAgN8AO62Uk",
+      "createdAt": "2026-04-07",
+      "id": "TcOR963Rtfc"
+    },
+    {
+      "title": "alooo",
+      "description": "slm cv ki dayera hhh ",
+      "status": "done",
+      "priority": "low",
+      "dueDate": "2026-04-07",
+      "userId": "cAgN8AO62Uk",
+      "createdAt": "2026-04-07",
+      "id": "MnNvB8cgU74"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

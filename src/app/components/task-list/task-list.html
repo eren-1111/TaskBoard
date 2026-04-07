@@ -1,0 +1,68 @@
+<div class="task-list-page">
+  <div class="page-header">
+    <h1 class="page-title">Mes Tâches</h1>
+    <a routerLink="/tasks/new" class="btn btn-primary">＋ Nouvelle tâche</a>
+  </div>
+
+  <!-- Filters Bar -->
+  <div class="filters card">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="🔍 Rechercher une tâche..."
+      [value]="search()"
+      (input)="setSearch($any($event.target).value)"
+    />
+    <div class="filter-row">
+      <div class="filter-group">
+        <label>Statut</label>
+        <select [value]="filterStatus()" (change)="setStatus($any($event.target).value)">
+          <option value="all">Tous</option>
+          <option value="todo">À faire</option>
+          <option value="in-progress">En cours</option>
+          <option value="done">Terminé</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Priorité</label>
+        <select [value]="filterPriority()" (change)="setPriority($any($event.target).value)">
+          <option value="all">Toutes</option>
+          <option value="high">Haute</option>
+          <option value="medium">Moyenne</option>
+          <option value="low">Basse</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Trier par</label>
+        <select [value]="sortBy()" (change)="setSort($any($event.target).value)">
+          <option value="date">Date</option>
+          <option value="priority">Priorité</option>
+          <option value="title">Titre</option>
+        </select>
+      </div>
+      <button class="btn btn-secondary btn-sm" (click)="resetFilters()">Réinitialiser</button>
+    </div>
+  </div>
+
+  <!-- Results Count -->
+  <p class="results-count">
+    {{ filteredTasks().length }} tâche(s) trouvée(s)
+  </p>
+
+  <!-- Task Grid -->
+  @if (taskService.loading()) {
+    <div class="loading-state"><div class="spinner"></div><span>Chargement des tâches...</span></div>
+  } @else if (filteredTasks().length === 0) {
+    <div class="empty-state">
+      <span style="font-size:2.5rem">🔍</span>
+      <p>Aucune tâche ne correspond à vos filtres</p>
+      <button class="btn btn-secondary" (click)="resetFilters()">Réinitialiser les filtres</button>
+    </div>
+  } @else {
+    <div class="tasks-grid">
+      @for (task of filteredTasks(); track task.id) {
+        <app-task-card [task]="task" />
+      }
+    </div>
+  }
+</div>

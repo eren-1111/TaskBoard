@@ -1,0 +1,52 @@
+<div class="dashboard">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Bonjour, {{ authService.userName() }} 👋</h1>
+      <p class="subtitle">Voici un aperçu de vos tâches</p>
+    </div>
+    <a routerLink="/tasks/new" class="btn btn-primary">＋ Nouvelle tâche</a>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <app-stats-card [count]="taskService.totalCount()" label="Total" icon="📋" color="purple" />
+    <app-stats-card [count]="taskService.todoCount()" label="À faire" icon="🔵" color="yellow" />
+    <app-stats-card [count]="taskService.inProgressCount()" label="En cours" icon="⚡" color="purple" />
+    <app-stats-card [count]="taskService.doneCount()" label="Terminées" icon="✅" color="cyan" />
+  </div>
+
+  <!-- Completion Bar -->
+  <div class="card progress-card">
+    <div class="progress-header">
+      <span class="progress-label">Taux de complétion</span>
+      <span class="progress-pct">{{ taskService.completionRate() }}%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" [style.width.%]="taskService.completionRate()"></div>
+    </div>
+  </div>
+
+  <!-- Recent Tasks -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Tâches récentes</h2>
+      <a routerLink="/tasks" class="link-all">Voir toutes →</a>
+    </div>
+
+    @if (taskService.loading()) {
+      <div class="loading-state"><div class="spinner"></div><span>Chargement...</span></div>
+    } @else if (recentTasks().length === 0) {
+      <div class="empty-state">
+        <span style="font-size:2rem">📭</span>
+        <p>Aucune tâche pour l'instant</p>
+        <a routerLink="/tasks/new" class="btn btn-primary">Créer votre première tâche</a>
+      </div>
+    } @else {
+      <div class="tasks-list">
+        @for (task of recentTasks(); track task.id) {
+          <app-task-card [task]="task" />
+        }
+      </div>
+    }
+  </div>
+</div>

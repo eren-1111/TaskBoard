@@ -1,0 +1,33 @@
+<div class="task-card card" [class.overdue]="isOverdue()">
+  <div class="task-top">
+    <div class="task-badges">
+      <span class="badge" [class]="statusClass(task().status)">{{ statusLabel(task().status) }}</span>
+      <span class="badge" [class]="'badge-' + task().priority">{{ task().priority | priorityLabel }}</span>
+      @if (isOverdue()) {
+        <span class="badge badge-overdue">⚠ En retard</span>
+      }
+    </div>
+    <div class="task-actions">
+      <a [routerLink]="['/tasks', task().id, 'edit']" class="icon-btn" title="Modifier">✏️</a>
+      <button class="icon-btn icon-btn--danger" (click)="confirmDelete()" title="Supprimer">🗑️</button>
+    </div>
+  </div>
+
+  <a [routerLink]="['/tasks', task().id]" class="task-title">{{ task().title }}</a>
+  <p class="task-desc">{{ task().description }}</p>
+
+  <div class="task-footer">
+    <span class="task-date">📅 {{ task().dueDate | dateRelative }}</span>
+    <div class="status-btns">
+      @if (task().status !== 'todo') {
+        <button class="status-btn" (click)="changeStatus('todo')">À faire</button>
+      }
+      @if (task().status !== 'in-progress') {
+        <button class="status-btn status-btn--progress" (click)="changeStatus('in-progress')">En cours</button>
+      }
+      @if (task().status !== 'done') {
+        <button class="status-btn status-btn--done" (click)="changeStatus('done')">✓ Terminé</button>
+      }
+    </div>
+  </div>
+</div>
